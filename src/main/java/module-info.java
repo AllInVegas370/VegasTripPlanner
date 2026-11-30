@@ -11,7 +11,6 @@ module finalproject.vegastripplanner {
 
     opens finalproject.vegastripplanner to com.fasterxml.jackson.databind, javafx.fxml;
 
-    exports finalproject.vegastripplanner;
     exports finalproject.vegastripplanner.controllers;
     opens finalproject.vegastripplanner.controllers to com.fasterxml.jackson.databind, javafx.fxml;
     exports finalproject.vegastripplanner.applications;
