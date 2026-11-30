@@ -32,7 +32,7 @@ import java.util.Optional;
  */
 public final class Ui {
 
-    private static final String THEME = Ui.class.getResource("theme.css").toExternalForm();
+    private static final String THEME = Ui.class.getResource("/finalproject/vegastripplanner/theme.css").toExternalForm();
 
     // A photo for one place goes in Images/places/ and is named after the place's ID,
     // for example Images/places/164.jpg. Places without a photo use the fallback.

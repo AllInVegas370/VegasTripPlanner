@@ -27,7 +27,7 @@ public final class Navigator {
     public static <T> T go(Node anyNodeOnCurrentPage, String fxmlName) {
         if (anyNodeOnCurrentPage == null || anyNodeOnCurrentPage.getScene() == null) return null;
         try {
-            FXMLLoader loader = new FXMLLoader(Navigator.class.getResource(fxmlName));
+            FXMLLoader loader = new FXMLLoader(Navigator.class.getResource("/finalproject/vegastripplanner/" + fxmlName));
             Parent root = loader.load();
             anyNodeOnCurrentPage.getScene().setRoot(root);
             return loader.getController();

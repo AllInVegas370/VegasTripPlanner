@@ -24,7 +24,10 @@ public class MainPageApplication extends Application {
 
         try {
             // 1. Load your Scene Builder FXML file
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("main-page.fxml"));
+            java.net.URL fxml = getClass().getResource("/finalproject/vegastripplanner/main-page.fxml");
+            System.out.println("FXML URL = " + fxml);
+            System.out.println("Class loaded from = " + getClass().getProtectionDomain().getCodeSource());
+            FXMLLoader loader = new FXMLLoader(fxml);
             Parent root = loader.load();
 
             Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
