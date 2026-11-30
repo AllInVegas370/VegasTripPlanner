@@ -1,5 +1,7 @@
-package finalproject.vegastripplanner;
+package finalproject.vegastripplanner.UI;
 
+import finalproject.vegastripplanner.database.Place;
+import finalproject.vegastripplanner.database.PlaceDao;
 import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
 import javafx.scene.control.Button;

@@ -1,5 +1,7 @@
-package finalproject.vegastripplanner;
+package finalproject.vegastripplanner.controllers;
 
+import finalproject.vegastripplanner.UI.Ui;
+import finalproject.vegastripplanner.database.*;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;

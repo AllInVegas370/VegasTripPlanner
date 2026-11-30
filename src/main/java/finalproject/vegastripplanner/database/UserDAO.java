@@ -1,4 +1,4 @@
-package finalproject.vegastripplanner;
+package finalproject.vegastripplanner.database;
 
 import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;

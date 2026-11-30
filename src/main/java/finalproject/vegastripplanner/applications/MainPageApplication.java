@@ -1,10 +1,10 @@
-package finalproject.vegastripplanner;
+package finalproject.vegastripplanner.applications;
 
+import finalproject.vegastripplanner.database.Database;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Scene;
-import javafx.stage.Modality;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.scene.Parent;

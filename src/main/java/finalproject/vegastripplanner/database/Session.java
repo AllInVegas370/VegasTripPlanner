@@ -1,4 +1,4 @@
-package finalproject.vegastripplanner;
+package finalproject.vegastripplanner.database;
 
 /**
  * Remembers who is logged in (and which trip they're working on),

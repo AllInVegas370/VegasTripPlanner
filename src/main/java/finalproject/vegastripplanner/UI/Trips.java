@@ -1,4 +1,6 @@
-package finalproject.vegastripplanner;
+package finalproject.vegastripplanner.UI;
+
+import finalproject.vegastripplanner.database.UserDAO;
 
 import java.sql.SQLException;
 import java.time.LocalDate;

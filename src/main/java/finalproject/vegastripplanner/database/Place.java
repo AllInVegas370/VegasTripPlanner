@@ -1,4 +1,4 @@
-package finalproject.vegastripplanner;
+package finalproject.vegastripplanner.database;
 
 // One place from the database. A record is a class that only holds data:
 // Java automatically creates the constructor and getters like name() and category().

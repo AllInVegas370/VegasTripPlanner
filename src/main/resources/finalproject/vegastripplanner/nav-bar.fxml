@@ -11,7 +11,7 @@
 Pages pull it w/  <fx:include fx:id="navBar" source="nav-bar.fxml"
 & tell it which button to highlight w/ navBarController.setActive(NavBarController.BROWSE); -->
 
-<HBox alignment="TOP_LEFT" styleClass="aiv-nav" xmlns="http://javafx.com/javafx/25.0.2" xmlns:fx="http://javafx.com/fxml/1" fx:controller="finalproject.vegastripplanner.NavBarController">
+<HBox alignment="TOP_LEFT" styleClass="aiv-nav" xmlns="http://javafx.com/javafx/25.0.2" xmlns:fx="http://javafx.com/fxml/1" fx:controller="finalproject.vegastripplanner.controllers.NavBarController">
     <children>
         <VBox spacing="5.0">
             <children>

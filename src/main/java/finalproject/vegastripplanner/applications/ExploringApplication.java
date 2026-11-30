@@ -1,5 +1,6 @@
-package finalproject.vegastripplanner;
+package finalproject.vegastripplanner.applications;
 
+import finalproject.vegastripplanner.UI.PlacesBrowser;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXMLLoader;

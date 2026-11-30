@@ -1,4 +1,4 @@
-package finalproject.vegastripplanner;
+package finalproject.vegastripplanner.UI;
 
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;

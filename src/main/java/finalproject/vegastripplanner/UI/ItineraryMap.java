@@ -1,4 +1,4 @@
-package finalproject.vegastripplanner;
+package finalproject.vegastripplanner.UI;
 
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;

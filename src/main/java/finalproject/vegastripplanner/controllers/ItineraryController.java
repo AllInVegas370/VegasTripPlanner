@@ -1,5 +1,13 @@
-package finalproject.vegastripplanner;
+package finalproject.vegastripplanner.controllers;
 
+import finalproject.vegastripplanner.UI.ItineraryMap;
+import finalproject.vegastripplanner.UI.Navigator;
+import finalproject.vegastripplanner.UI.Trips;
+import finalproject.vegastripplanner.UI.Ui;
+import finalproject.vegastripplanner.database.Place;
+import finalproject.vegastripplanner.database.PlaceDao;
+import finalproject.vegastripplanner.database.Session;
+import finalproject.vegastripplanner.database.UserDAO;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;

@@ -1,4 +1,4 @@
-package finalproject.vegastripplanner;
+package finalproject.vegastripplanner.UI;
 
 import javafx.animation.PauseTransition;
 import javafx.geometry.Pos;

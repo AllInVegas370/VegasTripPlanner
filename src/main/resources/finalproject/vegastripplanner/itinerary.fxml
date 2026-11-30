@@ -15,7 +15,7 @@
 <!-- Itinerary: one trip, day by day, with a map of the selected day.
      Opened from a trip card on My dashboard (Session.getCurrentItineraryId() says which trip).
      Day tabs, stop cards and the map are built in ItineraryController. -->
-<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="900.0" prefWidth="1440.0" styleClass="aiv-page" xmlns="http://javafx.com/javafx/25.0.2" xmlns:fx="http://javafx.com/fxml/1" fx:controller="finalproject.vegastripplanner.ItineraryController">
+<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="900.0" prefWidth="1440.0" styleClass="aiv-page" xmlns="http://javafx.com/javafx/25.0.2" xmlns:fx="http://javafx.com/fxml/1" fx:controller="finalproject.vegastripplanner.controllers.ItineraryController">
    <stylesheets>
       <URL value="@theme.css" />
       <URL value="@Itinerary.css" />
