@@ -10,6 +10,12 @@ module finalproject.vegastripplanner {
     requires com.fasterxml.jackson.datatype.jsr310;
 
     opens finalproject.vegastripplanner to com.fasterxml.jackson.databind, javafx.fxml;
-
-    exports finalproject.vegastripplanner;
+    exports finalproject.vegastripplanner.controllers;
+    opens finalproject.vegastripplanner.controllers to com.fasterxml.jackson.databind, javafx.fxml;
+    exports finalproject.vegastripplanner.applications;
+    opens finalproject.vegastripplanner.applications to com.fasterxml.jackson.databind, javafx.fxml;
+    exports finalproject.vegastripplanner.UI;
+    opens finalproject.vegastripplanner.UI to com.fasterxml.jackson.databind, javafx.fxml;
+    exports finalproject.vegastripplanner.database;
+    opens finalproject.vegastripplanner.database to com.fasterxml.jackson.databind, javafx.fxml;
 }
