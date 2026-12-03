@@ -6,7 +6,7 @@ public record Place(
         int id,
         String name,
         String category,
-        String priceLevel,   // can be null: no places have a price set yet
+        String priceLevel,   // can be null: a few places have no price
         String address,      // can be null: many places only have coordinates
         Double latitude,
         Double longitude

@@ -223,7 +223,7 @@ public class UserDAO {
     // ==================================================================
 
     /** Saves (or replaces) a user's preferences and interest picks.
-     *  budgetPriceId: price_ID from priceTable (1 Free, 2 $, 3 $$, 4 $$$) or null.
+     *  budgetPriceId: price_ID from priceTable (1 Free, 2 $, 3 $$, 4 $$$, 5 $$$$) or null.
      *  interestCategoryIds: category_IDs (1 restaurant, 2 bar, 3 hotel, 4 entertainment,
      *  5 shopping, 6 casino, 7 attraction). */
     public static void savePreferences(int userId, Integer budgetPriceId, int adults, int children,

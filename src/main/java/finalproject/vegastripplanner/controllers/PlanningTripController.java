@@ -60,7 +60,7 @@ public class PlanningTripController {
     private static final int MAX_GUESTS = 10;
 
     // Budget card (its userData in planning-trip.fxml) -> price_ID in priceTable
-    //   priceTable: 1 = Free, 2 = $, 3 = $$, 4 = $$$
+    //   priceTable: 1 = Free, 2 = $, 3 = $$, 4 = $$$, 5 = $$$$
     private static final Map<String, Integer> BUDGET_TO_PRICE_ID = Map.of(
             "UNDER_150", 2,
             "150_300", 3,

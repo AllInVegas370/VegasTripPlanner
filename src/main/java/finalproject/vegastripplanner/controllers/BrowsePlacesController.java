@@ -361,7 +361,7 @@ public class BrowsePlacesController {
         return CATEGORY_LABELS.getOrDefault(p.category(), p.categoryDisplay());
     }
 
-    // Free = 0, $ = 1, $$ = 2, $$$ = 3, and null when the place has no price
+    // Free = 0, $ = 1, $$ = 2, $$$ = 3, $$$$ = 4, and null when the place has no price
     private static Integer priceRank(Place p) {
         if (p.priceLevel() == null) return null;
         return switch (p.priceLevel()) {
@@ -369,6 +369,7 @@ public class BrowsePlacesController {
             case "$" -> 1;
             case "$$" -> 2;
             case "$$$" -> 3;
+            case "$$$$" -> 4;
             default -> null;
         };
     }
