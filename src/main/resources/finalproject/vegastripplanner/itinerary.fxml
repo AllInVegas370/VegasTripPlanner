@@ -90,6 +90,7 @@
                                     </VBox>
                                     <Region HBox.hgrow="ALWAYS" />
                                     <Label fx:id="dayCountLabel" styleClass="itin-day-count" text="" />
+                                    <Button text="Copy Day Plan" onAction="#onCopyDayPlanClicked" styleClass="aiv-link" />
                                  </children>
                               </HBox>
 
