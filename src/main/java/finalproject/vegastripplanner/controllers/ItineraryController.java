@@ -30,9 +30,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-import javafx.scene.input.Clipboard;
-import javafx.scene.input.ClipboardContent;
-
 // Itinerary page (itinerary.fxml): one trip, day by day, with a map of the selected day.
 // Which trip: Session.getCurrentItineraryId() (set by the dashboard's trip cards),
 // otherwise the user's newest trip.
@@ -58,8 +55,6 @@ public class ItineraryController {
     private List<UserDAO.ItineraryItem> items = List.of();
     private int selectedDay = 1;
     private int travelers;
-
-
 
 
     // ---------------------------------------------------------------
@@ -377,44 +372,4 @@ public class ItineraryController {
     protected void onBackToDashboardClicked() {
         Navigator.go(dashboardCrumb, Navigator.DASHBOARD);
     }
-
-    @FXML
-    private void onCopyDayPlanClicked() {
-        List<UserDAO.ItineraryItem> stops = stopsOn(selectedDay);
-
-        if (stops.isEmpty()) {
-            Ui.toast(stopsBox, "No Plan has been made yet", true);
-            return;
-        }
-
-        String plan = tripTitle.getText() + " - Day " + selectedDay + "\n";
-
-        for (int i = 0; i < stops.size(); i++) {
-            UserDAO.ItineraryItem stop = stops.get(i);
-            Place place = placesById.get(stop.placeId());
-
-            plan += "\n" + (i + 1) + ". " + stop.placeName();
-
-            if (place != null && place.address() != null && !place.address().isBlank()) {
-                plan += " - " + place.address();
-            }
-            else{
-                plan += " - " + "Address Not Listed";
-
-            }
-
-            plan += "\n";
-        }
-
-        ClipboardContent content = new ClipboardContent();
-        content.putString(plan);
-
-
-        if (Clipboard.getSystemClipboard().setContent(content)) {
-            Ui.toast(stopsBox, "Day plan copied!", false);
-        } else {
-            Ui.toast(stopsBox, "Couldn't copy the day plan. Try again.", true);
-        }
-    }
 }
-

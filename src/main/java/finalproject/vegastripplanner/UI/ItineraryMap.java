@@ -58,8 +58,6 @@ public class ItineraryMap extends Pane {
     private List<Stop> stops = List.of();
     private double zoom = 1;
 
-
-
     public ItineraryMap() {
         getStyleClass().add("itin-map");
         setMinSize(0, 0);
