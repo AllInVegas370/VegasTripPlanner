@@ -7,7 +7,7 @@
 .browse-filters {
     -fx-border-color: -aiv-border-strong;
     -fx-border-radius: 8;
-    -fx-padding: 18;
+    -fx-padding: 14 18 14 18;
 }
 .browse-filter-label { -fx-text-fill: -aiv-text; -fx-font-size: 13px; -fx-font-weight: bold; }
 .browse-filter-hint { -fx-text-fill: -aiv-muted; -fx-font-size: 11px; }

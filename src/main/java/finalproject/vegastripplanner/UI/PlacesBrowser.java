@@ -56,9 +56,6 @@ public class PlacesBrowser extends BorderPane {
         // ---- details panel ----
         photo.setFitWidth(280);
         photo.setPreserveRatio(true);
-        // The database has no photos yet, so use one of your existing images as a stand-in.
-        URL img = PlacesBrowser.class.getResource("Images/vegas-landscape.jpg");
-        if (img != null) photo.setImage(new Image(img.toExternalForm()));
 
         title.setStyle("-fx-font-size: 18px; -fx-font-weight: bold;");
         for (Label l : new Label[]{title, location, description}) l.setWrapText(true);
@@ -76,6 +73,7 @@ public class PlacesBrowser extends BorderPane {
             if (p == null) {
                 setRight(null);               // nothing selected: remove the panel
             } else {
+                photo.setImage(Ui.placeImage(p.id(), 560));   // the place's photo from imagesTable
                 title.setText(p.name());
                 category.setText("Category: " + p.categoryDisplay());
                 price.setText("Price: " + p.priceDisplay());

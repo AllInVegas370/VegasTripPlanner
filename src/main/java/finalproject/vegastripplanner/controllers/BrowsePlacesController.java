@@ -137,6 +137,8 @@ public class BrowsePlacesController {
 
         setUpChips(categoryChips, activeCategories);
         setUpChips(priceChips, activePrices);
+        fitHeightToChips(categoryChips);
+        fitHeightToChips(priceChips);
         loadUserData();
         setUpSortBox();
         setUpList();
@@ -207,6 +209,18 @@ public class BrowsePlacesController {
     }
 
     // Rounds the top corners of the big photo and keeps it filled when the panel is resized.
+    /**
+     * A row of buttons that wraps onto new lines only when it runs out of room.
+     * By default it reserves height as if it were only 400px wide (so 2-3 lines of
+     * empty space under one row of buttons). This makes it measure its real width
+     * instead, so the filter box is only as tall as the buttons actually need.
+     */
+    private void fitHeightToChips(FlowPane chips) {
+        chips.widthProperty().addListener((obs, oldWidth, width) -> {
+            if (width.doubleValue() > 0) chips.setPrefWrapLength(width.doubleValue());
+        });
+    }
+
     private void setUpDetailImage() {
         Rectangle clip = new Rectangle();
         // The clip is taller than the box, so only the top corners show as rounded.

@@ -1,7 +1,10 @@
 package finalproject.vegastripplanner.database;
 
+import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.*;
@@ -25,8 +28,11 @@ public final class Database {
 
     private static final String DB_URL = "jdbc:sqlite:" + DB_FILE;
 
+    /** The photo link for each place, copied into imagesTable the first time the app runs. */
+    private static final String IMAGE_LINKS_RESOURCE = "/finalproject/vegastripplanner/place-images.csv";
+
     /** Bump this and add a new "if (version < N)" block below whenever the schema changes. */
-    private static final int LATEST_VERSION = 3;
+    private static final int LATEST_VERSION = 4;
 
     private Database() {}
 
@@ -98,8 +104,17 @@ public final class Database {
                     addColumnIfMissing(c, "usersTable", "distance_units", "TEXT");
                     addColumnIfMissing(c, "usersTable", "password_changed_at", "TEXT");
                 }
+                if (version < 4) {
+                    // Photo links (Unsplash) for each place, one row per place_ID
+                    st.execute("""
+                        CREATE TABLE IF NOT EXISTS imagesTable (
+                            place_ID   INTEGER PRIMARY KEY REFERENCES placesTable(place_ID) ON DELETE CASCADE,
+                            image_url  TEXT NOT NULL
+                        )""");
+                    loadImageLinks(c);
+                }
                 // Next change goes here, e.g.:
-                // if (version < 4) {
+                // if (version < 5) {
                 //     addColumnIfMissing(c, "placesTable", "description", "TEXT");
                 // }
                 st.execute("PRAGMA user_version = " + LATEST_VERSION);
@@ -108,6 +123,40 @@ public final class Database {
                 c.rollback();
                 throw e;
             }
+        }
+    }
+
+    /**
+     * Fills imagesTable from place-images.csv (in resources) if the table is still empty,
+     * so every teammate's copy of the database gets the same photo links.
+     * Each line of the file is: place_ID,image_url
+     */
+    private static void loadImageLinks(Connection c) throws SQLException {
+        try (Statement st = c.createStatement();
+             ResultSet rs = st.executeQuery("SELECT COUNT(*) FROM imagesTable")) {
+            if (rs.getInt(1) > 0) return;   // already filled
+        }
+        try (InputStream in = Database.class.getResourceAsStream(IMAGE_LINKS_RESOURCE)) {
+            if (in == null) return;   // no file: places just show the default photo
+            BufferedReader reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8));
+            try (PreparedStatement insert = c.prepareStatement(
+                    "INSERT OR REPLACE INTO imagesTable (place_ID, image_url) VALUES (?, ?)")) {
+                reader.readLine();   // skip the header line
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    int comma = line.indexOf(',');
+                    if (comma < 0) continue;
+                    String id = line.substring(0, comma).trim();
+                    String url = line.substring(comma + 1).trim();
+                    if (id.isEmpty() || url.isEmpty()) continue;
+                    insert.setInt(1, Integer.parseInt(id));
+                    insert.setString(2, url);
+                    insert.addBatch();
+                }
+                insert.executeBatch();
+            }
+        } catch (IOException e) {
+            throw new SQLException("Could not read " + IMAGE_LINKS_RESOURCE, e);
         }
     }
 

@@ -5,6 +5,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -55,6 +56,28 @@ public class PlaceDao {
             e.printStackTrace();
         }
         return places;
+    }
+
+    // The photo link for every place that has one, keyed by place_ID.
+    // Places with no row in imagesTable are simply left out (they show the default photo).
+    public Map<Integer, String> getImageUrls() {
+        Map<Integer, String> urls = new HashMap<>();
+        String sql = "SELECT place_ID, image_url FROM imagesTable";
+
+        try (Connection conn = Database.connect();
+             Statement st = conn.createStatement();
+             ResultSet rs = st.executeQuery(sql)) {
+
+            while (rs.next()) {
+                String url = rs.getString("image_url");
+                if (url != null && !url.isBlank()) {
+                    urls.put(rs.getInt("place_ID"), url.trim());
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return urls;
     }
 
     // Every place keyed by its place_ID, for pages that only know the IDs

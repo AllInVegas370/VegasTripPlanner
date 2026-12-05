@@ -44,5 +44,6 @@ public class MainPageApplication extends Application {
         } catch (IOException e) {
             e.printStackTrace();
         }
+
     }
 }

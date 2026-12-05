@@ -65,7 +65,7 @@
                 </HBox>
 
                 <!-- filters -->
-                <VBox spacing="16.0" styleClass="browse-filters">
+                <VBox spacing="12.0" styleClass="browse-filters">
                     <children>
                         <HBox alignment="CENTER_LEFT" spacing="18.0">
                             <children>
@@ -75,7 +75,7 @@
                                         <Label styleClass="browse-filter-hint" text="Choose one, a few, or all." />
                                     </children>
                                 </VBox>
-                                <FlowPane fx:id="categoryChips" hgap="8.0" vgap="8.0" HBox.hgrow="ALWAYS">
+                                <FlowPane fx:id="categoryChips" hgap="8.0" prefWrapLength="1100.0" vgap="8.0" HBox.hgrow="ALWAYS">
                                     <children>
                                         <ToggleButton mnemonicParsing="false" styleClass="browse-chip, browse-chip-all" text="Select all" userData="ALL" />
                                         <ToggleButton mnemonicParsing="false" styleClass="browse-chip" text="Casinos" userData="casino" />
@@ -100,7 +100,7 @@
                                         <Label styleClass="browse-filter-hint" text="Select multiple price levels." />
                                     </children>
                                 </VBox>
-                                <FlowPane fx:id="priceChips" hgap="8.0" vgap="8.0" HBox.hgrow="ALWAYS">
+                                <FlowPane fx:id="priceChips" hgap="8.0" prefWrapLength="1100.0" vgap="8.0" HBox.hgrow="ALWAYS">
                                     <children>
                                         <ToggleButton mnemonicParsing="false" styleClass="browse-chip, browse-chip-all" text="Select all" userData="ALL" />
                                         <ToggleButton mnemonicParsing="false" styleClass="browse-chip" text="Free" userData="Free" />

@@ -1,5 +1,6 @@
 package finalproject.vegastripplanner.UI;
 
+import finalproject.vegastripplanner.database.PlaceDao;
 import javafx.animation.PauseTransition;
 import javafx.geometry.Pos;
 import javafx.geometry.Rectangle2D;
@@ -34,11 +35,15 @@ public final class Ui {
 
     private static final String THEME = Ui.class.getResource("/finalproject/vegastripplanner/theme.css").toExternalForm();
 
-    // A photo for one place goes in Images/places/ and is named after the place's ID,
-    // for example Images/places/164.jpg. Places without a photo use the fallback.
+    // Place photos come from the web links in imagesTable (one Unsplash link per place_ID).
+    // A file in Images/places/ named after the place's ID (e.g. Images/places/164.jpg)
+    // wins over the link, which is handy as an offline backup for the demo.
+    // Places with neither, or whose download fails, use the fallback photo.
     private static final String PLACE_IMAGE_FOLDER = "Images/places/";
     private static final String FALLBACK_IMAGE = "Images/vegas-landscape.jpg";
     private static final Map<String, Image> imageCache = new HashMap<>();
+    private static final int FALLBACK_WIDTH = 960;   // one size of the fallback photo, reused everywhere
+    private static Map<Integer, String> imageUrls;   // read from the database the first time a photo is needed
 
     private static Popup currentToast;
 
@@ -149,15 +154,63 @@ public final class Ui {
     //  Photos
     // ---------------------------------------------------------------
 
-    /** The photo for a place (Images/places/<id>.jpg) or the Vegas fallback, loaded at the given width. */
+    /** The photo for a place, loaded at the given width (see the note at the top for where it comes from). */
     public static Image placeImage(int placeId, int width) {
-        URL found = Ui.class.getResource(PLACE_IMAGE_FOLDER + placeId + ".jpg");
-        if (found == null) found = Ui.class.getResource(FALLBACK_IMAGE);
-        if (found == null) return null;
+        URL local = Ui.class.getResource(PLACE_IMAGE_FOLDER + placeId + ".jpg");
+        if (local != null) return loadImage(local.toExternalForm(), width);
 
-        String path = found.toExternalForm();
-        // Loads in the background so pages open quickly; the photo pops in when ready
-        return imageCache.computeIfAbsent(path + "@" + width, key -> new Image(path, width, 0, true, true, true));
+        String url = imageUrlFor(placeId);
+        if (url != null) return loadImage(sizedUrl(url, width), width);
+
+        return fallbackImage(width);
+    }
+
+    /** The default Vegas photo, used when a place has no photo or its photo can't be downloaded. */
+    public static Image fallbackImage(int width) {
+        URL found = Ui.class.getResource(FALLBACK_IMAGE);
+        return found == null ? null : loadImage(found.toExternalForm(), width);
+    }
+
+    // Loads in the background so pages open quickly; the photo pops in when ready.
+    // Each photo is only downloaded once per size, then reused from the cache.
+    private static Image loadImage(String address, int width) {
+        return imageCache.computeIfAbsent(address + "@" + width,
+                key -> new Image(address, width, 0, true, true, true));
+    }
+
+    private static String imageUrlFor(int placeId) {
+        if (imageUrls == null) {
+            imageUrls = new PlaceDao().getImageUrls();
+        }
+        return imageUrls.get(placeId);
+    }
+
+    /**
+     * Asks the image site for a copy close to the size we'll show, instead of the
+     * full-size original, so photos download quickly.
+     * For Unsplash links it also asks for a JPG, because "auto=format" can send
+     * WebP, which JavaFX can't display.
+     */
+    private static String sizedUrl(String url, int width) {
+        int question = url.indexOf('?');
+        String base = question < 0 ? url : url.substring(0, question);
+        String query = question < 0 ? "" : url.substring(question + 1);
+
+        if (base.contains("unsplash.com")) {
+            StringBuilder kept = new StringBuilder();
+            for (String part : query.split("&")) {
+                if (part.isEmpty()) continue;
+                String name = part.contains("=") ? part.substring(0, part.indexOf('=')) : part;
+                // drop the settings we replace below
+                if (name.equals("w") || name.equals("auto") || name.equals("fm") || name.equals("q")) continue;
+                kept.append(part).append('&');
+            }
+            return base + "?" + kept + "w=" + width + "&q=80&fm=jpg";
+        }
+        if (base.contains("images.pexels.com")) {
+            return base + "?auto=compress&cs=tinysrgb&w=" + width;
+        }
+        return url;   // any other site: use the link as-is
     }
 
     /** An ImageView of exactly w x h that fills the box with the photo (cropping, never stretching). */
@@ -176,6 +229,19 @@ public final class Ui {
         if (image == null) {
             view.setViewport(null);
             return;
+        }
+        // If the download fails (broken link, no internet), show the default photo instead
+        Image fallback = fallbackImage(FALLBACK_WIDTH);
+        if (image != fallback) {
+            if (image.isError()) {
+                showCover(view, fallback, w, h);
+                return;
+            }
+            if (image.getProgress() < 1) {
+                image.errorProperty().addListener((obs, wasError, isError) -> {
+                    if (isError && view.getImage() == image) showCover(view, fallback, w, h);
+                });
+            }
         }
         if (image.getProgress() < 1) {
             // still loading in the background: crop once it has arrived
