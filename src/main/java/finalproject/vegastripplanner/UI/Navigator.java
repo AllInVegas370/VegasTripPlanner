@@ -17,7 +17,7 @@ public final class Navigator {
     public static final String CREATE_ACCOUNT = "account.fxml";
     public static final String PREFERENCES = "planning-trip.fxml";
     public static final String BROWSE = "browse-places.fxml";
-    public static final String DASHBOARD = "dashboard.fxml";
+    public static final String DASHBOARD = "Dashboard.fxml";
     public static final String ACCOUNT_SETTINGS = "account-settings.fxml";
     public static final String ITINERARY = "itinerary.fxml";
 
