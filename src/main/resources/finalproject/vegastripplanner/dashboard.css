@@ -11,6 +11,7 @@
     -fx-border-radius: 8;
     -fx-padding: 14 18 14 18;
     -fx-min-height: 72px;
+    -fx-max-height: 96px;   /* keeps the stat cards slim even if a label tries to grow */
     -fx-spacing: 16;
 }
 .dash-stat-label { -fx-text-fill: -aiv-peach; -fx-font-size: 10px; -fx-font-weight: bold; }

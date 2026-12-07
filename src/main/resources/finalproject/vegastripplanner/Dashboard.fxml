@@ -92,7 +92,7 @@
                                             </children>
                                         </VBox>
                                         <Region HBox.hgrow="ALWAYS" />
-                                        <Label styleClass="dash-stat-detail" text="Good ideas, ready when you are" wrapText="true" />
+                                        <Label styleClass="dash-stat-detail" text="Good ideas, ready when you are" />
                                     </children>
                                 </HBox>
                             </children>
