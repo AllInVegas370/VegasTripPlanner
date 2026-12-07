@@ -30,7 +30,7 @@ public final class Database {
      * Used only when the live database does not exist yet.
      */
     private static final String STARTER_RESOURCE =
-            "/finalproject.vegastripplanner/tripplanner/AllInVegas.db";
+            "/finalproject/vegastripplanner/tripplanner/AllInVegas.db";
 
     private static final String DB_URL = "jdbc:sqlite:" + DB_FILE;
 
