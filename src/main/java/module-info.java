@@ -8,6 +8,7 @@ module finalproject.vegastripplanner {
 
     requires com.fasterxml.jackson.databind;
     requires com.fasterxml.jackson.datatype.jsr310;
+    requires org.xerial.sqlitejdbc;
 
     opens finalproject.vegastripplanner to com.fasterxml.jackson.databind, javafx.fxml;
     exports finalproject.vegastripplanner.controllers;

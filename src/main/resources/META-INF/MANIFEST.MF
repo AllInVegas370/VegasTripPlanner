@@ -1,0 +1,4 @@
+Manifest-Version: 1.0
+Main-Class: finalproject.vegastripplanner.applications.MainPageApplicati
+ on
+
